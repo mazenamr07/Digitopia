@@ -31,6 +31,7 @@ const AppInner: React.FC = () => {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/report" element={<ReportForm />} />
+          <Route path="/status" element={<ReportStatus />} />
           <Route path="/status/:reportId" element={<ReportStatus />} />
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
