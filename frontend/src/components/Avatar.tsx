@@ -27,3 +27,4 @@ const Avatar: React.FC<AvatarProps> = ({ name = "User", size = 40 }) => {
 
 export default Avatar;
 
+
