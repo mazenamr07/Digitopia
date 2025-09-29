@@ -1,5 +1,4 @@
 const rateLimit = require("express-rate-limit");
-const { ipKeyGenerator } = require("express-rate-limit");
 
 // In-memory stores (consider persisting if you need durability)
 const penalties = {};
@@ -13,9 +12,17 @@ function humanMinutes(ms) {
   return Math.round(ms / 60000);
 }
 
+function getClientIp(req) {
+  const fwd = req.headers["x-forwarded-for"]; // may contain comma-separated list
+  if (typeof fwd === "string" && fwd.length > 0) {
+    return fwd.split(",")[0].trim();
+  }
+  return (req.ip || req.socket?.remoteAddress || "unknown");
+}
+
 function getUserKey(req) {
   if (req.headers["x-user-id"]) return String(req.headers["x-user-id"]);
-  return String(ipKeyGenerator(req));
+  return String(getClientIp(req));
 }
 
 function isArabic(req) {

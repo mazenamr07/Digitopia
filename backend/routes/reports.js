@@ -73,7 +73,10 @@ const parseJSONFields = (req, res, next) => {
           const obj = {};
           for (const { key, val } of entries) {
             // convert booleans for contactPreferences
-            if (fieldName === "contactPreferences" && (val === "true" || val === "false")) {
+            if (
+              fieldName === "contactPreferences" &&
+              (val === "true" || val === "false")
+            ) {
               obj[key] = val === "true";
             } else {
               obj[key] = val;

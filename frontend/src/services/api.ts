@@ -38,8 +38,7 @@ api.interceptors.response.use(
 
 // API endpoints
 export const reportsAPI = {
-  submit: (data: FormData) =>
-    api.post("/reports/submit", data),
+  submit: (data: FormData) => api.post("/reports/submit", data),
   getStatus: (reportId: string) => api.get(`/reports/status/${reportId}`),
   getStats: () => api.get("/reports/stats"),
 };
