@@ -82,15 +82,12 @@ const AdminStatistics: React.FC = () => {
             <p className="text-sm text-[var(--text-secondary)] mb-4">
               Total Reports
             </p>
-            {series.length === 0 ? (
-              <div className="flex-1 rounded-xl bg-[#3a3b3e] flex items-center justify-center text-[var(--text-secondary)]">
-                No data yet.
-              </div>
-            ) : (
-              <div className="flex-1 rounded-xl bg-[#3a3b3e] p-4 overflow-x-auto">
-                <DailyBarChart data={series} />
-              </div>
-            )}
+            <div className="flex-1 rounded-xl bg-[#3a3b3e] p-4 overflow-x-auto flex items-center justify-center">
+              <DailyBarChart
+                data={fillLastNDays(series, 14)}
+                fallbackTotal={stats.totalReports}
+              />
+            </div>
           </div>
         </>
       )}
@@ -101,8 +98,16 @@ const AdminStatistics: React.FC = () => {
 export default AdminStatistics;
 
 // Simple inline bar chart (no external chart lib)
-const DailyBarChart: React.FC<{ data: Array<{ date: string; count: number }> }>= ({ data }) => {
+const DailyBarChart: React.FC<{ data: Array<{ date: string; count: number }>; fallbackTotal?: number }> = ({ data, fallbackTotal }) => {
   const max = useMemo(() => data.reduce((m, d) => Math.max(m, d.count), 0) || 1, [data]);
+  if (data.length === 0) {
+    return (
+      <div className="text-center">
+        <div className="text-5xl font-extrabold">{(fallbackTotal ?? 0).toLocaleString()}</div>
+        <div className="text-[var(--text-secondary)] mt-2 text-sm">All-time submissions</div>
+      </div>
+    );
+  }
   return (
     <div className="h-full flex items-end gap-2">
       {data.map((d) => {
@@ -123,3 +128,17 @@ const DailyBarChart: React.FC<{ data: Array<{ date: string; count: number }> }>=
     </div>
   );
 };
+
+// Ensure we always show the last N days, filling missing dates with zeros
+function fillLastNDays(src: Array<{ date: string; count: number }>, days: number) {
+  const map = new Map(src.map((d) => [d.date, d.count]));
+  const out: Array<{ date: string; count: number }> = [];
+  const today = new Date();
+  for (let i = days - 1; i >= 0; i--) {
+    const d = new Date(today);
+    d.setDate(today.getDate() - i);
+    const key = d.toISOString().slice(0, 10);
+    out.push({ date: key, count: map.get(key) || 0 });
+  }
+  return out;
+}

@@ -294,9 +294,12 @@ router.get("/dashboard", authenticateToken, async (req, res) => {
 // Daily reports aggregation for last 30 days (admin only)
 router.get("/reports/daily", authenticateToken, async (req, res) => {
   try {
-    const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+    const since = new Date();
+    since.setHours(0, 0, 0, 0); // include today clearly
+    const startRange = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+    startRange.setHours(0, 0, 0, 0);
     const data = await Report.aggregate([
-      { $match: { reportedDate: { $gte: since } } },
+      { $match: { reportedDate: { $gte: startRange } } },
       {
         $group: {
           _id: {
