@@ -15,6 +15,7 @@ import AdminReports from "./pages/AdminReports";
 import AdminStatistics from "./pages/AdminStatistics";
 import AdminProfile from "./pages/AdminProfile";
 import AdminSettings from "./pages/AdminSettings";
+import NotFound from "./pages/NotFound";
 import AdminReportDetails from "./pages/AdminReportDetails";
 import { AuthProvider } from "./contexts/AuthContext";
 
@@ -40,6 +41,7 @@ const AppInner: React.FC = () => {
           <Route path="/admin/statistics" element={<AdminStatistics />} />
           <Route path="/admin/profile" element={<AdminProfile />} />
           <Route path="/admin/settings" element={<AdminSettings />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <Toaster
