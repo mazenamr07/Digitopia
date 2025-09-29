@@ -61,4 +61,3 @@ export const adminAPI = {
   createAdmin: (data: any) => api.post("/admin/create-admin", data),
   getDailyReports: () => api.get("/admin/reports/daily-series"),
 };
-

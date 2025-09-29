@@ -99,13 +99,6 @@ const Home: React.FC = () => {
                 <FileText className="h-5 w-5 mr-2" />
                 Report a Crime
               </Link>
-              <Link
-                to="/status"
-                className="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold text-lg hover:bg-white hover:text-black transition-colors inline-flex items-center justify-center"
-              >
-                <Eye className="h-5 w-5 mr-2" />
-                Check Report Status
-              </Link>
             </div>
           </div>
         </div>
