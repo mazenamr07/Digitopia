@@ -83,7 +83,7 @@ const AdminStatistics: React.FC = () => {
               Total Reports
             </p>
             <div className="flex-1 rounded-xl bg-[#3a3b3e] p-4 overflow-x-auto flex items-center justify-center">
-              <DailyBarChart
+              <DailyLineChart
                 data={fillLastNDays(series, 14)}
                 fallbackTotal={stats.totalReports}
               />
@@ -97,40 +97,90 @@ const AdminStatistics: React.FC = () => {
 
 export default AdminStatistics;
 
-// Simple inline bar chart (no external chart lib)
-const DailyBarChart: React.FC<{ data: Array<{ date: string; count: number }>; fallbackTotal?: number }> = ({ data, fallbackTotal }) => {
-  const max = useMemo(() => data.reduce((m, d) => Math.max(m, d.count), 0) || 1, [data]);
+// Simple inline line chart (no external chart lib)
+const DailyLineChart: React.FC<{
+  data: Array<{ date: string; count: number }>;
+  fallbackTotal?: number;
+}> = ({ data, fallbackTotal }) => {
+  const max = useMemo(
+    () => data.reduce((m, d) => Math.max(m, d.count), 0) || 1,
+    [data]
+  );
   if (data.length === 0) {
     return (
       <div className="text-center">
-        <div className="text-5xl font-extrabold">{(fallbackTotal ?? 0).toLocaleString()}</div>
-        <div className="text-[var(--text-secondary)] mt-2 text-sm">All-time submissions</div>
+        <div className="text-5xl font-extrabold">
+          {(fallbackTotal ?? 0).toLocaleString()}
+        </div>
+        <div className="text-[var(--text-secondary)] mt-2 text-sm">
+          All-time submissions
+        </div>
       </div>
     );
   }
+
+  const width = Math.max(320, data.length * 24);
+  const height = 200;
+  const padding = { top: 10, right: 16, bottom: 24, left: 36 } as const;
+  const innerW = width - padding.left - padding.right;
+  const innerH = height - padding.top - padding.bottom;
+
+  const xFor = (i: number) => padding.left + (i / Math.max(1, data.length - 1)) * innerW;
+  const yFor = (v: number) => padding.top + innerH - (v / max) * innerH;
+
+  const pathD = data
+    .map((d, i) => `${i === 0 ? "M" : "L"}${xFor(i)},${yFor(d.count)}`)
+    .join(" ");
+
+  const yTicks = 4;
+  const yTickVals = Array.from({ length: yTicks + 1 }, (_, i) =>
+    Math.round((max / yTicks) * i)
+  );
+
   return (
-    <div className="h-full flex items-end gap-2">
-      {data.map((d) => {
-        const h = Math.max(6, Math.round((d.count / max) * 140));
+    <svg width={width} height={height} className="text-white">
+      {/* axes */}
+      <line x1={padding.left} y1={padding.top} x2={padding.left} y2={height - padding.bottom} stroke="#666" />
+      <line x1={padding.left} y1={height - padding.bottom} x2={width - padding.right} y2={height - padding.bottom} stroke="#666" />
+
+      {/* y ticks */}
+      {yTickVals.map((val, idx) => {
+        const y = yFor(val);
         return (
-          <div key={d.date} className="flex flex-col items-center">
-            <div
-              className="w-5 rounded-t-md bg-blue-500"
-              style={{ height: `${h}px` }}
-              title={`${d.date}: ${d.count}`}
-            />
-            <div className="mt-1 text-[10px] text-white/70">
-              {new Date(d.date).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
-            </div>
-          </div>
+          <g key={idx}>
+            <line x1={padding.left - 4} y1={y} x2={padding.left} y2={y} stroke="#666" />
+            <text x={padding.left - 8} y={y + 4} fontSize="10" fill="#aaa" textAnchor="end">
+              {val}
+            </text>
+            <line x1={padding.left} y1={y} x2={width - padding.right} y2={y} stroke="#3a3b3e" />
+          </g>
         );
       })}
-    </div>
+
+      {/* line */}
+      <path d={pathD} fill="none" stroke="#60a5fa" strokeWidth={2} />
+
+      {/* points */}
+      {data.map((d, i) => (
+        <g key={d.date}>
+          <circle cx={xFor(i)} cy={yFor(d.count)} r={3} fill="#93c5fd" />
+          {/* x labels every few points */}
+          {i % Math.ceil(data.length / 7 || 1) === 0 && (
+            <text x={xFor(i)} y={height - padding.bottom + 12} fontSize="10" fill="#aaa" textAnchor="middle">
+              {new Date(d.date).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
+            </text>
+          )}
+        </g>
+      ))}
+    </svg>
   );
 };
 
 // Ensure we always show the last N days, filling missing dates with zeros
-function fillLastNDays(src: Array<{ date: string; count: number }>, days: number) {
+function fillLastNDays(
+  src: Array<{ date: string; count: number }>,
+  days: number
+) {
   const map = new Map(src.map((d) => [d.date, d.count]));
   const out: Array<{ date: string; count: number }> = [];
   const today = new Date();

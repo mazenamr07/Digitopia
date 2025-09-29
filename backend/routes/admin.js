@@ -321,7 +321,9 @@ router.get("/reports/daily", authenticateToken, async (req, res) => {
     res.json({ success: true, series });
   } catch (error) {
     console.error("Error fetching daily reports:", error);
-    res.status(500).json({ success: false, message: "Failed to fetch daily series" });
+    res
+      .status(500)
+      .json({ success: false, message: "Failed to fetch daily series" });
   }
 });
 

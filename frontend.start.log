@@ -1628,3 +1628,209 @@ src\pages\ReportStatus.tsx
 
 webpack compiled with [1m[33m1 warning[39m[22m
 No issues found.
+Compiling...
+Compiled with warnings.
+
+[eslint] 
+src\pages\AdminDashboard.tsx
+  Line 4:3:    'BarChart3' is defined but never used                                                                                                    @typescript-eslint/no-unused-vars
+  Line 5:3:    'FileText' is defined but never used                                                                                                     @typescript-eslint/no-unused-vars
+  Line 6:3:    'Clock' is defined but never used                                                                                                        @typescript-eslint/no-unused-vars
+  Line 7:3:    'CheckCircle' is defined but never used                                                                                                  @typescript-eslint/no-unused-vars
+  Line 8:3:    'AlertTriangle' is defined but never used                                                                                                @typescript-eslint/no-unused-vars
+  Line 9:3:    'Users' is defined but never used                                                                                                        @typescript-eslint/no-unused-vars
+  Line 10:3:   'Search' is defined but never used                                                                                                       @typescript-eslint/no-unused-vars
+  Line 11:3:   'Filter' is defined but never used                                                                                                       @typescript-eslint/no-unused-vars
+  Line 14:3:   'Download' is defined but never used                                                                                                     @typescript-eslint/no-unused-vars
+  Line 45:28:  'admin' is assigned a value but never used                                                                                               @typescript-eslint/no-unused-vars
+  Line 72:6:   React Hook useEffect has a missing dependency: 'fetchReports'. Either include it or remove the dependency array                          react-hooks/exhaustive-deps
+  Line 78:6:   React Hook useEffect has missing dependencies: 'fetchReports' and 'isAuthenticated'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  Line 116:9:  'getStatusColor' is assigned a value but never used                                                                                      @typescript-eslint/no-unused-vars
+
+src\pages\AdminProfile.tsx
+  Line 9:9:  'initials' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+src\pages\ReportForm.tsx
+  Line 12:3:   'AlertCircle' is defined but never used        @typescript-eslint/no-unused-vars
+  Line 115:5:  'setValue' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+src\pages\ReportStatus.tsx
+  Line 24:7:  'ReportStatus' is already defined  @typescript-eslint/no-redeclare
+
+Search for the keywords to learn more about each warning.
+To ignore, add // eslint-disable-next-line to the line before.
+
+[1m[33mWARNING[39m[22m in [1m[eslint] 
+src\pages\AdminDashboard.tsx
+  Line 4:3:    'BarChart3' is defined but never used                                                                                                    @typescript-eslint/no-unused-vars
+  Line 5:3:    'FileText' is defined but never used                                                                                                     @typescript-eslint/no-unused-vars
+  Line 6:3:    'Clock' is defined but never used                                                                                                        @typescript-eslint/no-unused-vars
+  Line 7:3:    'CheckCircle' is defined but never used                                                                                                  @typescript-eslint/no-unused-vars
+  Line 8:3:    'AlertTriangle' is defined but never used                                                                                                @typescript-eslint/no-unused-vars
+  Line 9:3:    'Users' is defined but never used                                                                                                        @typescript-eslint/no-unused-vars
+  Line 10:3:   'Search' is defined but never used                                                                                                       @typescript-eslint/no-unused-vars
+  Line 11:3:   'Filter' is defined but never used                                                                                                       @typescript-eslint/no-unused-vars
+  Line 14:3:   'Download' is defined but never used                                                                                                     @typescript-eslint/no-unused-vars
+  Line 45:28:  'admin' is assigned a value but never used                                                                                               @typescript-eslint/no-unused-vars
+  Line 72:6:   React Hook useEffect has a missing dependency: 'fetchReports'. Either include it or remove the dependency array                          react-hooks/exhaustive-deps
+  Line 78:6:   React Hook useEffect has missing dependencies: 'fetchReports' and 'isAuthenticated'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  Line 116:9:  'getStatusColor' is assigned a value but never used                                                                                      @typescript-eslint/no-unused-vars
+
+src\pages\AdminProfile.tsx
+  Line 9:9:  'initials' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+src\pages\ReportForm.tsx
+  Line 12:3:   'AlertCircle' is defined but never used        @typescript-eslint/no-unused-vars
+  Line 115:5:  'setValue' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+src\pages\ReportStatus.tsx
+  Line 24:7:  'ReportStatus' is already defined  @typescript-eslint/no-redeclare
+
+[39m[22m
+
+webpack compiled with [1m[33m1 warning[39m[22m
+ERROR in src/pages/AdminStatistics.tsx:87:23
+TS2304: Cannot find name 'fillLastNDays'.
+  [0m [90m 85 |[39m             [33m<[39m[33mdiv[39m className[33m=[39m[32m"flex-1 rounded-xl bg-[#3a3b3e] p-4 overflow-x-auto flex items-center justify-center"[39m[33m>[39m
+   [90m 86 |[39m               [33m<[39m[33mDailyBarChart[39m
+  [31m[1m>[22m[39m[90m 87 |[39m                 data[33m=[39m{fillLastNDays(series[33m,[39m [35m14[39m)}
+   [90m    |[39m                       [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+   [90m 88 |[39m                 fallbackTotal[33m=[39m{stats[33m.[39mtotalReports}
+   [90m 89 |[39m               [33m/[39m[33m>[39m
+   [90m 90 |[39m             [33m<[39m[33m/[39m[33mdiv[39m[33m>[39m[0m
+
+ERROR in src/pages/AdminStatistics.tsx:88:17
+TS2322: Type '{ data: any; fallbackTotal: number; }' is not assignable to type 'IntrinsicAttributes & { data: { date: string; count: number; }[]; }'.
+  Property 'fallbackTotal' does not exist on type 'IntrinsicAttributes & { data: { date: string; count: number; }[]; }'.
+  [0m [90m 86 |[39m               [33m<[39m[33mDailyBarChart[39m
+   [90m 87 |[39m                 data[33m=[39m{fillLastNDays(series[33m,[39m [35m14[39m)}
+  [31m[1m>[22m[39m[90m 88 |[39m                 fallbackTotal[33m=[39m{stats[33m.[39mtotalReports}
+   [90m    |[39m                 [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+   [90m 89 |[39m               [33m/[39m[33m>[39m
+   [90m 90 |[39m             [33m<[39m[33m/[39m[33mdiv[39m[33m>[39m
+   [90m 91 |[39m           [33m<[39m[33m/[39m[33mdiv[39m[33m>[39m[0m
+
+Compiling...
+Compiled with warnings.
+
+[eslint] 
+src\pages\AdminDashboard.tsx
+  Line 4:3:    'BarChart3' is defined but never used                                                                                                    @typescript-eslint/no-unused-vars
+  Line 5:3:    'FileText' is defined but never used                                                                                                     @typescript-eslint/no-unused-vars
+  Line 6:3:    'Clock' is defined but never used                                                                                                        @typescript-eslint/no-unused-vars
+  Line 7:3:    'CheckCircle' is defined but never used                                                                                                  @typescript-eslint/no-unused-vars
+  Line 8:3:    'AlertTriangle' is defined but never used                                                                                                @typescript-eslint/no-unused-vars
+  Line 9:3:    'Users' is defined but never used                                                                                                        @typescript-eslint/no-unused-vars
+  Line 10:3:   'Search' is defined but never used                                                                                                       @typescript-eslint/no-unused-vars
+  Line 11:3:   'Filter' is defined but never used                                                                                                       @typescript-eslint/no-unused-vars
+  Line 14:3:   'Download' is defined but never used                                                                                                     @typescript-eslint/no-unused-vars
+  Line 45:28:  'admin' is assigned a value but never used                                                                                               @typescript-eslint/no-unused-vars
+  Line 72:6:   React Hook useEffect has a missing dependency: 'fetchReports'. Either include it or remove the dependency array                          react-hooks/exhaustive-deps
+  Line 78:6:   React Hook useEffect has missing dependencies: 'fetchReports' and 'isAuthenticated'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  Line 116:9:  'getStatusColor' is assigned a value but never used                                                                                      @typescript-eslint/no-unused-vars
+
+src\pages\AdminProfile.tsx
+  Line 9:9:  'initials' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+src\pages\ReportForm.tsx
+  Line 12:3:   'AlertCircle' is defined but never used        @typescript-eslint/no-unused-vars
+  Line 115:5:  'setValue' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+src\pages\ReportStatus.tsx
+  Line 24:7:  'ReportStatus' is already defined  @typescript-eslint/no-redeclare
+
+Search for the keywords to learn more about each warning.
+To ignore, add // eslint-disable-next-line to the line before.
+
+[1m[33mWARNING[39m[22m in [1m[eslint] 
+src\pages\AdminDashboard.tsx
+  Line 4:3:    'BarChart3' is defined but never used                                                                                                    @typescript-eslint/no-unused-vars
+  Line 5:3:    'FileText' is defined but never used                                                                                                     @typescript-eslint/no-unused-vars
+  Line 6:3:    'Clock' is defined but never used                                                                                                        @typescript-eslint/no-unused-vars
+  Line 7:3:    'CheckCircle' is defined but never used                                                                                                  @typescript-eslint/no-unused-vars
+  Line 8:3:    'AlertTriangle' is defined but never used                                                                                                @typescript-eslint/no-unused-vars
+  Line 9:3:    'Users' is defined but never used                                                                                                        @typescript-eslint/no-unused-vars
+  Line 10:3:   'Search' is defined but never used                                                                                                       @typescript-eslint/no-unused-vars
+  Line 11:3:   'Filter' is defined but never used                                                                                                       @typescript-eslint/no-unused-vars
+  Line 14:3:   'Download' is defined but never used                                                                                                     @typescript-eslint/no-unused-vars
+  Line 45:28:  'admin' is assigned a value but never used                                                                                               @typescript-eslint/no-unused-vars
+  Line 72:6:   React Hook useEffect has a missing dependency: 'fetchReports'. Either include it or remove the dependency array                          react-hooks/exhaustive-deps
+  Line 78:6:   React Hook useEffect has missing dependencies: 'fetchReports' and 'isAuthenticated'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  Line 116:9:  'getStatusColor' is assigned a value but never used                                                                                      @typescript-eslint/no-unused-vars
+
+src\pages\AdminProfile.tsx
+  Line 9:9:  'initials' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+src\pages\ReportForm.tsx
+  Line 12:3:   'AlertCircle' is defined but never used        @typescript-eslint/no-unused-vars
+  Line 115:5:  'setValue' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+src\pages\ReportStatus.tsx
+  Line 24:7:  'ReportStatus' is already defined  @typescript-eslint/no-redeclare
+
+[39m[22m
+
+webpack compiled with [1m[33m1 warning[39m[22m
+No issues found.
+Compiling...
+Compiled with warnings.
+
+[eslint] 
+src\pages\AdminDashboard.tsx
+  Line 4:3:    'BarChart3' is defined but never used                                                                                                    @typescript-eslint/no-unused-vars
+  Line 5:3:    'FileText' is defined but never used                                                                                                     @typescript-eslint/no-unused-vars
+  Line 6:3:    'Clock' is defined but never used                                                                                                        @typescript-eslint/no-unused-vars
+  Line 7:3:    'CheckCircle' is defined but never used                                                                                                  @typescript-eslint/no-unused-vars
+  Line 8:3:    'AlertTriangle' is defined but never used                                                                                                @typescript-eslint/no-unused-vars
+  Line 9:3:    'Users' is defined but never used                                                                                                        @typescript-eslint/no-unused-vars
+  Line 10:3:   'Search' is defined but never used                                                                                                       @typescript-eslint/no-unused-vars
+  Line 11:3:   'Filter' is defined but never used                                                                                                       @typescript-eslint/no-unused-vars
+  Line 14:3:   'Download' is defined but never used                                                                                                     @typescript-eslint/no-unused-vars
+  Line 45:28:  'admin' is assigned a value but never used                                                                                               @typescript-eslint/no-unused-vars
+  Line 72:6:   React Hook useEffect has a missing dependency: 'fetchReports'. Either include it or remove the dependency array                          react-hooks/exhaustive-deps
+  Line 78:6:   React Hook useEffect has missing dependencies: 'fetchReports' and 'isAuthenticated'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  Line 116:9:  'getStatusColor' is assigned a value but never used                                                                                      @typescript-eslint/no-unused-vars
+
+src\pages\AdminProfile.tsx
+  Line 9:9:  'initials' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+src\pages\ReportForm.tsx
+  Line 12:3:   'AlertCircle' is defined but never used        @typescript-eslint/no-unused-vars
+  Line 115:5:  'setValue' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+src\pages\ReportStatus.tsx
+  Line 24:7:  'ReportStatus' is already defined  @typescript-eslint/no-redeclare
+
+Search for the keywords to learn more about each warning.
+To ignore, add // eslint-disable-next-line to the line before.
+
+[1m[33mWARNING[39m[22m in [1m[eslint] 
+src\pages\AdminDashboard.tsx
+  Line 4:3:    'BarChart3' is defined but never used                                                                                                    @typescript-eslint/no-unused-vars
+  Line 5:3:    'FileText' is defined but never used                                                                                                     @typescript-eslint/no-unused-vars
+  Line 6:3:    'Clock' is defined but never used                                                                                                        @typescript-eslint/no-unused-vars
+  Line 7:3:    'CheckCircle' is defined but never used                                                                                                  @typescript-eslint/no-unused-vars
+  Line 8:3:    'AlertTriangle' is defined but never used                                                                                                @typescript-eslint/no-unused-vars
+  Line 9:3:    'Users' is defined but never used                                                                                                        @typescript-eslint/no-unused-vars
+  Line 10:3:   'Search' is defined but never used                                                                                                       @typescript-eslint/no-unused-vars
+  Line 11:3:   'Filter' is defined but never used                                                                                                       @typescript-eslint/no-unused-vars
+  Line 14:3:   'Download' is defined but never used                                                                                                     @typescript-eslint/no-unused-vars
+  Line 45:28:  'admin' is assigned a value but never used                                                                                               @typescript-eslint/no-unused-vars
+  Line 72:6:   React Hook useEffect has a missing dependency: 'fetchReports'. Either include it or remove the dependency array                          react-hooks/exhaustive-deps
+  Line 78:6:   React Hook useEffect has missing dependencies: 'fetchReports' and 'isAuthenticated'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  Line 116:9:  'getStatusColor' is assigned a value but never used                                                                                      @typescript-eslint/no-unused-vars
+
+src\pages\AdminProfile.tsx
+  Line 9:9:  'initials' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+src\pages\ReportForm.tsx
+  Line 12:3:   'AlertCircle' is defined but never used        @typescript-eslint/no-unused-vars
+  Line 115:5:  'setValue' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+src\pages\ReportStatus.tsx
+  Line 24:7:  'ReportStatus' is already defined  @typescript-eslint/no-redeclare
+
+[39m[22m
+
+webpack compiled with [1m[33m1 warning[39m[22m
+No issues found.
