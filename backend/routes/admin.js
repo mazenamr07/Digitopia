@@ -292,7 +292,8 @@ router.get("/dashboard", authenticateToken, async (req, res) => {
 });
 
 // Daily reports aggregation for last 30 days (admin only)
-router.get("/reports/daily", authenticateToken, async (req, res) => {
+// Place this non-param route distinct from /reports/:reportId to avoid route conflicts
+router.get("/reports/daily-series", authenticateToken, async (req, res) => {
   try {
     const since = new Date();
     since.setHours(0, 0, 0, 0); // include today clearly

@@ -125,7 +125,8 @@ const DailyLineChart: React.FC<{
   const innerW = width - padding.left - padding.right;
   const innerH = height - padding.top - padding.bottom;
 
-  const xFor = (i: number) => padding.left + (i / Math.max(1, data.length - 1)) * innerW;
+  const xFor = (i: number) =>
+    padding.left + (i / Math.max(1, data.length - 1)) * innerW;
   const yFor = (v: number) => padding.top + innerH - (v / max) * innerH;
 
   const pathD = data
@@ -140,19 +141,49 @@ const DailyLineChart: React.FC<{
   return (
     <svg width={width} height={height} className="text-white">
       {/* axes */}
-      <line x1={padding.left} y1={padding.top} x2={padding.left} y2={height - padding.bottom} stroke="#666" />
-      <line x1={padding.left} y1={height - padding.bottom} x2={width - padding.right} y2={height - padding.bottom} stroke="#666" />
+      <line
+        x1={padding.left}
+        y1={padding.top}
+        x2={padding.left}
+        y2={height - padding.bottom}
+        stroke="#666"
+      />
+      <line
+        x1={padding.left}
+        y1={height - padding.bottom}
+        x2={width - padding.right}
+        y2={height - padding.bottom}
+        stroke="#666"
+      />
 
       {/* y ticks */}
       {yTickVals.map((val, idx) => {
         const y = yFor(val);
         return (
           <g key={idx}>
-            <line x1={padding.left - 4} y1={y} x2={padding.left} y2={y} stroke="#666" />
-            <text x={padding.left - 8} y={y + 4} fontSize="10" fill="#aaa" textAnchor="end">
+            <line
+              x1={padding.left - 4}
+              y1={y}
+              x2={padding.left}
+              y2={y}
+              stroke="#666"
+            />
+            <text
+              x={padding.left - 8}
+              y={y + 4}
+              fontSize="10"
+              fill="#aaa"
+              textAnchor="end"
+            >
               {val}
             </text>
-            <line x1={padding.left} y1={y} x2={width - padding.right} y2={y} stroke="#3a3b3e" />
+            <line
+              x1={padding.left}
+              y1={y}
+              x2={width - padding.right}
+              y2={y}
+              stroke="#3a3b3e"
+            />
           </g>
         );
       })}
@@ -166,8 +197,17 @@ const DailyLineChart: React.FC<{
           <circle cx={xFor(i)} cy={yFor(d.count)} r={3} fill="#93c5fd" />
           {/* x labels every few points */}
           {i % Math.ceil(data.length / 7 || 1) === 0 && (
-            <text x={xFor(i)} y={height - padding.bottom + 12} fontSize="10" fill="#aaa" textAnchor="middle">
-              {new Date(d.date).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
+            <text
+              x={xFor(i)}
+              y={height - padding.bottom + 12}
+              fontSize="10"
+              fill="#aaa"
+              textAnchor="middle"
+            >
+              {new Date(d.date).toLocaleDateString("en-US", {
+                month: "short",
+                day: "numeric",
+              })}
             </text>
           )}
         </g>
