@@ -17,7 +17,7 @@ function getClientIp(req) {
   if (typeof fwd === "string" && fwd.length > 0) {
     return fwd.split(",")[0].trim();
   }
-  return (req.ip || req.socket?.remoteAddress || "unknown");
+  return req.ip || req.socket?.remoteAddress || "unknown";
 }
 
 function getUserKey(req) {
@@ -57,7 +57,10 @@ function updateReputation(userKey, change) {
   }
   reputation[userKey].score += change;
   reputation[userKey].lastUpdated = nowMs();
-  reputation[userKey].score = Math.max(0, Math.min(200, reputation[userKey].score));
+  reputation[userKey].score = Math.max(
+    0,
+    Math.min(200, reputation[userKey].score)
+  );
 }
 
 function getReputation(userKey) {
@@ -73,7 +76,9 @@ function checkBlocked(req, res, next) {
     const remainingMs = entry.blockedUntil - now;
     const remainingMinutes = humanMinutes(remainingMs);
 
-    const msgEn = `You are temporarily blocked. Please try again in ${remainingMinutes} minute${remainingMinutes === 1 ? "" : "s"}.`;
+    const msgEn = `You are temporarily blocked. Please try again in ${remainingMinutes} minute${
+      remainingMinutes === 1 ? "" : "s"
+    }.`;
     const msgAr =
       remainingMinutes === 1
         ? `أنت محظور مؤقتًا. حاول مرة أخرى بعد دقيقة واحدة.`
@@ -107,7 +112,9 @@ function rateLimitHandlerFactory(max) {
 
     updateReputation(key, -10);
 
-    const msgEn = `Rate limit exceeded (${max} requests). You are temporarily blocked for ${blockMinutes} minute${blockMinutes === 1 ? "" : "s"}.`;
+    const msgEn = `Rate limit exceeded (${max} requests). You are temporarily blocked for ${blockMinutes} minute${
+      blockMinutes === 1 ? "" : "s"
+    }.`;
     const msgAr =
       blockMinutes === 1
         ? `تجاوزت الحد المسموح (${max} طلبات). تم حظرك مؤقتًا لمدة دقيقة واحدة.`
