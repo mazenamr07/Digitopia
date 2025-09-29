@@ -43,7 +43,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
     const qs = new URLSearchParams({ city: term }).toString();
     navigate(`/admin/reports?${qs}`);
   };
-  
+
   return (
     <div className="dark-dashboard">
       <div className="flex min-h-screen">
@@ -115,7 +115,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
                   }}
                 />
               </div>
-              
+
               <button
                 className="w-8 h-8 rounded-full bg-[#2a2a2d] overflow-hidden flex items-center justify-center"
                 title="Profile"

@@ -2,6 +2,7 @@ const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
+const lamia = require("./middleware/lamia");
 const mongoose = require("mongoose");
 require("dotenv").config();
 
@@ -17,7 +18,7 @@ app.use(
   })
 );
 
-// Rate limiting
+// Global rate limiting
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
   max: 100, // limit each IP to 100 requests per windowMs
@@ -41,13 +42,20 @@ mongoose
   .then(() => console.log("Connected to MongoDB"))
   .catch((err) => console.error("MongoDB connection error:", err));
 
+// Lamia protective middleware
+app.use(lamia.detectTorVpn);
+
 // Routes
 app.use("/api/reports", require("./routes/reports"));
 app.use("/api/admin", require("./routes/admin"));
 
-// Health check endpoint
+// Health check & lamia demo/admin observability
 app.get("/api/health", (req, res) => {
   res.json({ status: "OK", timestamp: new Date().toISOString() });
+});
+app.get("/api/lamia/reputation", (req, res) => {
+  const key = lamia.getUserKey(req);
+  res.json({ key, reputation: lamia.getReputation(key), torVpnSuspected: req.isTorVpn });
 });
 
 // Error handling middleware
