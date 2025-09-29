@@ -139,42 +139,39 @@ const ReportStatus: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
+    <div className="min-h-screen py-8" style={{ backgroundColor: "var(--bg-app)" }}>
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-8">
           <div className="flex justify-center mb-4">
-            <div className="bg-blue-100 p-3 rounded-full">
-              <Search className="h-8 w-8 text-blue-600" />
+            <div className="p-3 rounded-full" style={{ backgroundColor: "#12122b" }}>
+              <Search className="h-8 w-8 text-blue-400" />
             </div>
           </div>
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">
-            Check Report Status
-          </h1>
-          <p className="text-lg text-gray-600">
-            Enter your report ID to check the status of your anonymous crime
-            report
+          <h1 className="text-3xl font-bold mb-2">Check Report Status</h1>
+          <p className="text-lg text-[var(--text-secondary)]">
+            Enter your report ID to check the status of your anonymous crime report
           </p>
         </div>
 
         {/* Search Form */}
         {!reportId && (
-          <div className="bg-white rounded-lg shadow-md p-6 mb-8">
+          <div className="card-dark p-6 mb-8">
             <form onSubmit={handleSearch} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium mb-2">
                   Report ID
                 </label>
                 <input
                   type="text"
                   value={searchId}
                   onChange={(e) => setSearchId(e.target.value)}
-                  className="form-input"
+                  className="w-full px-3 py-2 rounded-md bg-[#2a2a2d] outline-none"
                   placeholder="Enter your report ID"
                   required
                 />
               </div>
-              <button type="submit" className="btn-primary w-full">
+              <button type="submit" className="accent-pill w-full px-4 py-2">
                 <Search className="h-4 w-4 mr-2" />
                 Check Status
               </button>
@@ -184,18 +181,18 @@ const ReportStatus: React.FC = () => {
 
         {/* Report Status */}
         {reportId && (
-          <div className="bg-white rounded-lg shadow-md">
+          <div className="card-dark">
             {loading ? (
               <div className="p-8 text-center">
-                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-                <p className="text-gray-600">Loading report status...</p>
+                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-400 mx-auto mb-4"></div>
+                <p className="text-[var(--text-secondary)]">Loading report status...</p>
               </div>
             ) : report ? (
               <div className="p-6">
                 {/* Report Header */}
-                <div className="border-b border-gray-200 pb-6 mb-6">
+                <div className="border-b border-[#2a2a2d] pb-6 mb-6">
                   <div className="flex items-center justify-between mb-4">
-                    <h2 className="text-2xl font-bold text-gray-900">
+                    <h2 className="text-2xl font-bold">
                       Report #{report.reportId}
                     </h2>
                     <div className="flex items-center space-x-2">
@@ -216,7 +213,7 @@ const ReportStatus: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="flex items-center text-gray-600">
+                  <div className="flex items-center text-[var(--text-secondary)]">
                     {getStatusIcon(report.status)}
                     <span className="ml-2">
                       {getStatusMessage(report.status)}
