@@ -6,9 +6,6 @@ const API_BASE_URL =
 export const api = axios.create({
   baseURL: API_BASE_URL,
   timeout: 10000,
-  headers: {
-    "Content-Type": "application/json",
-  },
 });
 
 // Request interceptor
@@ -42,9 +39,7 @@ api.interceptors.response.use(
 // API endpoints
 export const reportsAPI = {
   submit: (data: FormData) =>
-    api.post("/reports/submit", data, {
-      headers: { "Content-Type": "multipart/form-data" },
-    }),
+    api.post("/reports/submit", data),
   getStatus: (reportId: string) => api.get(`/reports/status/${reportId}`),
   getStats: () => api.get("/reports/stats"),
 };

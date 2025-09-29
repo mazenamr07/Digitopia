@@ -63,6 +63,24 @@ const parseJSONFields = (req, res, next) => {
         } catch (e) {
           // ignore parse error; validation will catch invalid structure
         }
+      } else if (rawValue == null) {
+        // Support bracket notation like location[address], additionalInfo[witnesses]
+        const prefix = fieldName + "[";
+        const entries = Object.keys(req.body)
+          .filter((k) => k.startsWith(prefix) && k.endsWith("]"))
+          .map((k) => ({ key: k.slice(prefix.length, -1), val: req.body[k] }));
+        if (entries.length) {
+          const obj = {};
+          for (const { key, val } of entries) {
+            // convert booleans for contactPreferences
+            if (fieldName === "contactPreferences" && (val === "true" || val === "false")) {
+              obj[key] = val === "true";
+            } else {
+              obj[key] = val;
+            }
+          }
+          req.body[fieldName] = obj;
+        }
       }
     }
     next();
