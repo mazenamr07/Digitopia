@@ -4,7 +4,7 @@ const multer = require("multer");
 const path = require("path");
 const fs = require("fs");
 const Report = require("../models/Report");
-const lamia = require("../middleware/lamia");
+const securityShield = require("../middleware/securityShield");
 
 const router = express.Router();
 
@@ -127,8 +127,8 @@ const reportValidation = [
 // Submit anonymous crime report
 router.post(
   "/submit",
-  lamia.checkBlocked,
-  lamia.reportLimiter,
+  securityShield.checkBlocked,
+  securityShield.reportLimiter,
   upload.array("attachments", 5),
   parseJSONFields,
   reportValidation,

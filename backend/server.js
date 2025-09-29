@@ -2,7 +2,7 @@ const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
-const lamia = require("./middleware/lamia");
+const securityShield = require("./middleware/securityShield");
 const mongoose = require("mongoose");
 require("dotenv").config();
 
@@ -43,7 +43,7 @@ mongoose
   .catch((err) => console.error("MongoDB connection error:", err));
 
 // Lamia protective middleware
-app.use(lamia.detectTorVpn);
+app.use(securityShield.detectTorVpn);
 
 // Routes
 app.use("/api/reports", require("./routes/reports"));
@@ -53,11 +53,11 @@ app.use("/api/admin", require("./routes/admin"));
 app.get("/api/health", (req, res) => {
   res.json({ status: "OK", timestamp: new Date().toISOString() });
 });
-app.get("/api/lamia/reputation", (req, res) => {
-  const key = lamia.getUserKey(req);
+app.get("/api/security/reputation", (req, res) => {
+  const key = securityShield.getUserKey(req);
   res.json({
     key,
-    reputation: lamia.getReputation(key),
+    reputation: securityShield.getReputation(key),
     torVpnSuspected: req.isTorVpn,
   });
 });
