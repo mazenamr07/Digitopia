@@ -50,6 +50,26 @@ const upload = multer({
   },
 });
 
+// Middleware to parse nested JSON fields if they arrive as strings (from FormData)
+const parseJSONFields = (req, res, next) => {
+  try {
+    const fieldsToParse = ["location", "additionalInfo", "contactPreferences"];
+    for (const fieldName of fieldsToParse) {
+      const rawValue = req.body?.[fieldName];
+      if (typeof rawValue === "string") {
+        try {
+          req.body[fieldName] = JSON.parse(rawValue);
+        } catch (e) {
+          // ignore parse error; validation will catch invalid structure
+        }
+      }
+    }
+    next();
+  } catch (err) {
+    next(err);
+  }
+};
+
 // Validation rules for report submission
 const reportValidation = [
   body("crimeType")
@@ -107,6 +127,7 @@ const reportValidation = [
 router.post(
   "/submit",
   upload.array("attachments", 5),
+  parseJSONFields,
   reportValidation,
   async (req, res) => {
     try {
@@ -284,4 +305,3 @@ router.use((error, req, res, next) => {
 });
 
 module.exports = router;
-

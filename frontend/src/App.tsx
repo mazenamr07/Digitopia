@@ -16,6 +16,7 @@ import AdminReports from "./pages/AdminReports";
 import AdminStatistics from "./pages/AdminStatistics";
 import AdminProfile from "./pages/AdminProfile";
 import AdminSettings from "./pages/AdminSettings";
+import AdminReportDetails from "./pages/AdminReportDetails";
 import { AuthProvider } from "./contexts/AuthContext";
 
 const AppInner: React.FC = () => {
@@ -34,6 +35,10 @@ const AppInner: React.FC = () => {
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
           <Route path="/admin/reports" element={<AdminReports />} />
+          <Route
+            path="/admin/reports/:reportId"
+            element={<AdminReportDetails />}
+          />
           <Route path="/admin/statistics" element={<AdminStatistics />} />
           <Route path="/admin/profile" element={<AdminProfile />} />
           <Route path="/admin/settings" element={<AdminSettings />} />

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard,
@@ -29,10 +29,21 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
 }) => {
   const { admin, logout } = useAuth();
   const navigate = useNavigate();
+  const [searchCity, setSearchCity] = useState("");
   const handleLogout = () => {
     logout();
     navigate("/admin/login");
   };
+  const handleCitySearchSubmit = () => {
+    const term = searchCity.trim();
+    if (!term) {
+      navigate("/admin/reports");
+      return;
+    }
+    const qs = new URLSearchParams({ city: term }).toString();
+    navigate(`/admin/reports?${qs}`);
+  };
+  
   return (
     <div className="dark-dashboard">
       <div className="flex min-h-screen">
@@ -93,11 +104,25 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
               <div className="hidden md:flex items-center gap-2 bg-[#2a2a2d] rounded-full px-4 py-2 text-sm text-[var(--text-secondary)]">
                 <Search className="h-4 w-4" />
                 <input
-                  placeholder="Search"
+                  placeholder="Search by city"
                   className="bg-transparent outline-none placeholder:text-[var(--text-secondary)] text-[var(--text-primary)]"
+                  value={searchCity}
+                  onChange={(e) => setSearchCity(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      handleCitySearchSubmit();
+                    }
+                  }}
                 />
               </div>
-              <button className="w-8 h-8 rounded-full bg-[#2a2a2d]" />
+              
+              <button
+                className="w-8 h-8 rounded-full bg-[#2a2a2d] overflow-hidden flex items-center justify-center"
+                title="Profile"
+                onClick={() => navigate("/admin/profile")}
+              >
+                <Avatar name={admin?.username} size={20} />
+              </button>
             </div>
           </div>
 

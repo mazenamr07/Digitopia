@@ -16,13 +16,13 @@ const Navbar: React.FC = () => {
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <nav className="bg-white shadow-lg border-b border-gray-200">
+    <nav className="bg-[#12122b] border-b border-[#2a2a2d]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16">
           <div className="flex items-center">
             <Link to="/" className="flex items-center space-x-2">
-              <Shield className="h-8 w-8 text-blue-600" />
-              <span className="text-xl font-bold text-gray-900">
+              <Shield className="h-8 w-8 text-blue-400" />
+              <span className="text-xl font-bold text-white">
                 Crime Reporting
               </span>
             </Link>
@@ -33,8 +33,8 @@ const Navbar: React.FC = () => {
               to="/"
               className={`flex items-center space-x-1 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
                 isActive("/")
-                  ? "bg-blue-100 text-blue-700"
-                  : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
+                  ? "bg-[#2a2a2d] text-white"
+                  : "text-[var(--text-secondary)] hover:text-white hover:bg-[#2a2a2d]"
               }`}
             >
               <Home className="h-4 w-4" />
@@ -45,8 +45,8 @@ const Navbar: React.FC = () => {
               to="/report"
               className={`flex items-center space-x-1 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
                 isActive("/report")
-                  ? "bg-blue-100 text-blue-700"
-                  : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
+                  ? "bg-[#2a2a2d] text-white"
+                  : "text-[var(--text-secondary)] hover:text-white hover:bg-[#2a2a2d]"
               }`}
             >
               <FileText className="h-4 w-4" />
@@ -59,8 +59,8 @@ const Navbar: React.FC = () => {
                   to="/admin/dashboard"
                   className={`flex items-center space-x-1 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
                     isActive("/admin/dashboard")
-                      ? "bg-blue-100 text-blue-700"
-                      : "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
+                      ? "bg-[#2a2a2d] text-white"
+                      : "text-[var(--text-secondary)] hover:text-white hover:bg-[#2a2a2d]"
                   }`}
                 >
                   <User className="h-4 w-4" />
@@ -68,12 +68,12 @@ const Navbar: React.FC = () => {
                 </Link>
 
                 <div className="flex items-center space-x-2">
-                  <span className="text-sm text-gray-600">
+                  <span className="text-sm text-[var(--text-secondary)]">
                     Welcome, {admin?.username}
                   </span>
                   <button
                     onClick={handleLogout}
-                    className="flex items-center space-x-1 px-3 py-2 rounded-md text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors"
+                    className="flex items-center space-x-1 px-3 py-2 rounded-md text-sm font-medium text-[var(--text-secondary)] hover:text-white hover:bg-[#2a2a2d] transition-colors"
                   >
                     <LogOut className="h-4 w-4" />
                     <span>Logout</span>
@@ -83,7 +83,7 @@ const Navbar: React.FC = () => {
             ) : (
               <Link
                 to="/admin/login"
-                className="flex items-center space-x-1 px-3 py-2 rounded-md text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors"
+                className="flex items-center space-x-1 px-3 py-2 rounded-md text-sm font-medium text-[var(--text-secondary)] hover:text-white hover:bg-[#2a2a2d] transition-colors"
               >
                 <LogIn className="h-4 w-4" />
                 <span>Admin Login</span>
@@ -97,4 +97,3 @@ const Navbar: React.FC = () => {
 };
 
 export default Navbar;
-

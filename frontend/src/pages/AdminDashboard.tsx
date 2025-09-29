@@ -266,7 +266,15 @@ const AdminDashboard: React.FC = () => {
                     className={idx % 2 === 0 ? "bg-[var(--bg-elev-2)]" : ""}
                   >
                     <td className="px-6 py-4 whitespace-nowrap text-sm font-mono">
-                      {report.reportId}
+                      <button
+                        onClick={() =>
+                          navigate(`/admin/reports/${report.reportId}`)
+                        }
+                        className="text-blue-400 hover:underline"
+                        title="View report details"
+                      >
+                        {report.reportId}
+                      </button>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm capitalize">
                       {report.crimeType.replace("_", " ")}

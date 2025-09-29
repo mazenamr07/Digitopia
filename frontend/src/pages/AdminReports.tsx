@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import DashboardLayout from "../components/DashboardLayout";
+import { useLocation, useNavigate } from "react-router-dom";
 import { adminAPI } from "../services/api";
 
 interface Report {
@@ -13,6 +14,8 @@ interface Report {
 }
 
 const AdminReports: React.FC = () => {
+  const navigate = useNavigate();
+  const location = useLocation();
   const [reports, setReports] = useState<Report[]>([]);
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
@@ -22,11 +25,22 @@ const AdminReports: React.FC = () => {
     crimeType: "",
     city: "",
   });
+  const urlParams = useMemo(
+    () => new URLSearchParams(location.search),
+    [location.search]
+  );
 
   useEffect(() => {
-    fetchReports();
+    // Initialize filters from query string (e.g., ?city=Cairo)
+    const qsCity = urlParams.get("city") || "";
+    if (qsCity && qsCity !== filters.city) {
+      setFilters((prev) => ({ ...prev, city: qsCity }));
+      setCurrentPage(1);
+    } else {
+      fetchReports();
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentPage, filters]);
+  }, [currentPage, filters, location.search]);
 
   const fetchReports = async () => {
     try {
@@ -48,6 +62,12 @@ const AdminReports: React.FC = () => {
   const handleFilterChange = (key: string, value: string) => {
     setFilters((prev) => ({ ...prev, [key]: value }));
     setCurrentPage(1);
+    if (key === "city") {
+      const qs = new URLSearchParams(location.search);
+      if (value) qs.set("city", value);
+      else qs.delete("city");
+      navigate(`/admin/reports?${qs.toString()}`);
+    }
   };
 
   const formatDate = (dateString: string) =>
@@ -56,6 +76,21 @@ const AdminReports: React.FC = () => {
       month: "short",
       day: "numeric",
     });
+
+  const getPriorityColor = (priority: string) => {
+    switch (priority) {
+      case "low":
+        return "priority-low";
+      case "medium":
+        return "priority-medium";
+      case "high":
+        return "priority-high";
+      case "urgent":
+        return "priority-urgent";
+      default:
+        return "priority-medium";
+    }
+  };
 
   return (
     <DashboardLayout title="Reports">
@@ -104,43 +139,104 @@ const AdminReports: React.FC = () => {
           </div>
         </div>
 
-        <div className="divide-y divide-[#2a2a2d]">
+        <div className="overflow-x-auto">
           {loading ? (
             <div className="p-8 text-center text-[var(--text-secondary)]">
-              Loading...
+              Loading reports...
             </div>
-          ) : reports.length === 0 ? (
+          ) : reports.length > 0 ? (
+            <table className="min-w-full">
+              <thead>
+                <tr className="text-left text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+                  <th className="px-6 py-3">Report ID</th>
+                  <th className="px-6 py-3">Crime Type</th>
+                  <th className="px-6 py-3">Location</th>
+                  <th className="px-6 py-3">Status</th>
+                  <th className="px-6 py-3">Priority</th>
+                  <th className="px-6 py-3">Date</th>
+                  <th className="px-6 py-3">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {reports.map((report, idx) => (
+                  <tr
+                    key={report._id}
+                    className={idx % 2 === 0 ? "bg-[var(--bg-elev-2)]" : ""}
+                  >
+                    <td className="px-6 py-4 whitespace-nowrap text-sm font-mono">
+                      <button
+                        onClick={() =>
+                          navigate(`/admin/reports/${report.reportId}`)
+                        }
+                        className="text-blue-400 hover:underline"
+                        title="View report details"
+                      >
+                        {report.reportId}
+                      </button>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm capitalize">
+                      {report.crimeType.replace("_", " ")}
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm">
+                      {report.location.city}, {report.location.state}
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <span
+                        className={`$${""}
+                          ${
+                            report.status === "resolved"
+                              ? "status-accepted"
+                              : report.status === "under_review" ||
+                                report.status === "pending"
+                              ? "status-review"
+                              : "status-closed-dark"
+                          }`}
+                      >
+                        {report.status.replace("_", " ").toUpperCase()}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <span
+                        className={`${getPriorityColor(
+                          report.priority
+                        )} px-3 py-1`}
+                      >
+                        {report.priority.toUpperCase()}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm">
+                      {formatDate(report.reportedDate)}
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm">
+                      <div className="flex space-x-2">
+                        <button
+                          onClick={() =>
+                            navigate(`/admin/reports/${report.reportId}`)
+                          }
+                          className="text-[var(--text-secondary)] hover:text-white"
+                          title="View Details"
+                        >
+                          View
+                        </button>
+                        <button
+                          onClick={() =>
+                            navigate(`/admin/reports/${report.reportId}/edit`)
+                          }
+                          className="text-[var(--text-secondary)] hover:text-white"
+                          title="Edit"
+                        >
+                          Edit
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ) : (
             <div className="p-8 text-center text-[var(--text-secondary)]">
               No reports found.
             </div>
-          ) : (
-            reports.map((r) => (
-              <div
-                key={r._id}
-                className="px-6 py-4 grid grid-cols-12 items-center gap-4"
-              >
-                <div className="col-span-3 font-mono">{r.reportId}</div>
-                <div className="col-span-3 text-[var(--text-secondary)]">
-                  {formatDate(r.reportedDate)}
-                </div>
-                <div className="col-span-3 capitalize">
-                  {r.crimeType.replace("_", " ")}
-                </div>
-                <div className="col-span-3">
-                  <span
-                    className={`${
-                      r.status === "resolved"
-                        ? "status-accepted"
-                        : r.status === "pending" || r.status === "under_review"
-                        ? "status-review"
-                        : "status-closed-dark"
-                    }`}
-                  >
-                    {r.status.replace("_", " ")}
-                  </span>
-                </div>
-              </div>
-            ))
           )}
         </div>
 

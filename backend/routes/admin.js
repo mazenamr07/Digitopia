@@ -158,7 +158,10 @@ router.get("/reports/:reportId", authenticateToken, async (req, res) => {
   try {
     const { reportId } = req.params;
 
-    const report = await Report.findOne({ reportId });
+    // Case-insensitive exact match for reportId to tolerate user input casing
+    const report = await Report.findOne({
+      reportId: { $regex: new RegExp(`^${reportId}$`, "i") },
+    });
     if (!report) {
       return res.status(404).json({
         success: false,
@@ -401,4 +404,3 @@ router.get("/verify", authenticateToken, async (req, res) => {
 });
 
 module.exports = router;
-

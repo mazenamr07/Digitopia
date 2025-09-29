@@ -380,4 +380,3 @@ For support and questions:
 ---
 
 **Note**: This system is designed for educational and community safety purposes. Ensure compliance with local laws and regulations when deploying in production.
-
