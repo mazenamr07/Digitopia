@@ -55,7 +55,11 @@ app.get("/api/health", (req, res) => {
 });
 app.get("/api/lamia/reputation", (req, res) => {
   const key = lamia.getUserKey(req);
-  res.json({ key, reputation: lamia.getReputation(key), torVpnSuspected: req.isTorVpn });
+  res.json({
+    key,
+    reputation: lamia.getReputation(key),
+    torVpnSuspected: req.isTorVpn,
+  });
 });
 
 // Error handling middleware
@@ -80,4 +84,3 @@ app.listen(PORT, () => {
 });
 
 module.exports = app;
-

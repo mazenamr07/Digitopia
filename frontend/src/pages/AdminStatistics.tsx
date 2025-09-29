@@ -72,11 +72,20 @@ const AdminStatistics: React.FC = () => {
             </div>
           </div>
 
-          <div className="card-dark mt-8 p-6 h-80">
+          <div className="card-dark mt-8 p-6 h-80 flex flex-col">
             <p className="text-sm text-[var(--text-secondary)] mb-4">
               Total Reports
             </p>
-            <div className="h-full w-full bg-[#3a3b3e] rounded-xl" />
+            <div className="flex-1 rounded-xl bg-[#3a3b3e] flex items-center justify-center">
+              <div className="text-center">
+                <div className="text-5xl font-extrabold">
+                  {stats.totalReports.toLocaleString()}
+                </div>
+                <div className="text-[var(--text-secondary)] mt-2 text-sm">
+                  All-time submissions
+                </div>
+              </div>
+            </div>
           </div>
         </>
       )}
