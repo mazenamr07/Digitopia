@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import DashboardLayout from "../components/DashboardLayout";
 import { adminAPI } from "../services/api";
 
@@ -22,6 +22,9 @@ interface DashboardStats {
 const AdminStatistics: React.FC = () => {
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [loading, setLoading] = useState(true);
+  const [series, setSeries] = useState<Array<{ date: string; count: number }>>(
+    []
+  );
 
   useEffect(() => {
     const fetch = async () => {
@@ -29,6 +32,9 @@ const AdminStatistics: React.FC = () => {
         setLoading(true);
         const response = await adminAPI.getDashboard();
         setStats(response.data.stats);
+        // daily series
+        const daily = await adminAPI.getDailyReports();
+        setSeries(daily.data.series || []);
       } catch (e) {
         console.error("Failed to load statistics", e);
       } finally {
@@ -76,16 +82,15 @@ const AdminStatistics: React.FC = () => {
             <p className="text-sm text-[var(--text-secondary)] mb-4">
               Total Reports
             </p>
-            <div className="flex-1 rounded-xl bg-[#3a3b3e] flex items-center justify-center">
-              <div className="text-center">
-                <div className="text-5xl font-extrabold">
-                  {stats.totalReports.toLocaleString()}
-                </div>
-                <div className="text-[var(--text-secondary)] mt-2 text-sm">
-                  All-time submissions
-                </div>
+            {series.length === 0 ? (
+              <div className="flex-1 rounded-xl bg-[#3a3b3e] flex items-center justify-center text-[var(--text-secondary)]">
+                No data yet.
               </div>
-            </div>
+            ) : (
+              <div className="flex-1 rounded-xl bg-[#3a3b3e] p-4 overflow-x-auto">
+                <DailyBarChart data={series} />
+              </div>
+            )}
           </div>
         </>
       )}
@@ -94,3 +99,27 @@ const AdminStatistics: React.FC = () => {
 };
 
 export default AdminStatistics;
+
+// Simple inline bar chart (no external chart lib)
+const DailyBarChart: React.FC<{ data: Array<{ date: string; count: number }> }>= ({ data }) => {
+  const max = useMemo(() => data.reduce((m, d) => Math.max(m, d.count), 0) || 1, [data]);
+  return (
+    <div className="h-full flex items-end gap-2">
+      {data.map((d) => {
+        const h = Math.max(6, Math.round((d.count / max) * 140));
+        return (
+          <div key={d.date} className="flex flex-col items-center">
+            <div
+              className="w-5 rounded-t-md bg-blue-500"
+              style={{ height: `${h}px` }}
+              title={`${d.date}: ${d.count}`}
+            />
+            <div className="mt-1 text-[10px] text-white/70">
+              {new Date(d.date).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};

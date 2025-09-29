@@ -291,6 +291,37 @@ router.get("/dashboard", authenticateToken, async (req, res) => {
   }
 });
 
+// Daily reports aggregation for last 30 days (admin only)
+router.get("/reports/daily", authenticateToken, async (req, res) => {
+  try {
+    const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+    const data = await Report.aggregate([
+      { $match: { reportedDate: { $gte: since } } },
+      {
+        $group: {
+          _id: {
+            y: { $year: "$reportedDate" },
+            m: { $month: "$reportedDate" },
+            d: { $dayOfMonth: "$reportedDate" },
+          },
+          count: { $sum: 1 },
+        },
+      },
+      { $sort: { "_id.y": 1, "_id.m": 1, "_id.d": 1 } },
+    ]);
+
+    const series = data.map((i) => ({
+      date: new Date(i._id.y, i._id.m - 1, i._id.d).toISOString().slice(0, 10),
+      count: i.count,
+    }));
+
+    res.json({ success: true, series });
+  } catch (error) {
+    console.error("Error fetching daily reports:", error);
+    res.status(500).json({ success: false, message: "Failed to fetch daily series" });
+  }
+});
+
 // Create admin user (super admin only)
 router.post(
   "/create-admin",

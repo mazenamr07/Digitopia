@@ -59,5 +59,6 @@ export const adminAPI = {
     api.patch(`/admin/reports/${reportId}/status`, data),
   getDashboard: () => api.get("/admin/dashboard"),
   createAdmin: (data: any) => api.post("/admin/create-admin", data),
+  getDailyReports: () => api.get("/admin/reports/daily"),
 };
 
