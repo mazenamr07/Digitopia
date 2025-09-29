@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import {
   Shield,
   FileText,
@@ -99,7 +99,7 @@ const Home: React.FC = () => {
                 <FileText className="h-5 w-5 mr-2" />
                 Report a Crime
               </Link>
-              <StatusQuickCheck />
+              {/* Status quick check removed per requirements */}
             </div>
           </div>
         </div>
@@ -222,30 +222,4 @@ const Home: React.FC = () => {
 
 export default Home;
 
-function StatusQuickCheck() {
-  const navigate = useNavigate();
-  const [value, setValue] = useState("");
-  return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault();
-        if (value.trim()) navigate(`/status/${value.trim()}`);
-      }}
-      className="flex items-center gap-2 bg-white/10 backdrop-blur rounded-full px-3 py-2"
-      role="search"
-      aria-label="Quick check report status"
-    >
-      <Eye className="h-4 w-4 text-blue-200" />
-      <input
-        value={value}
-        onChange={(e) => setValue(e.target.value)}
-        placeholder="Enter report ID"
-        className="bg-transparent outline-none placeholder:text-blue-200/70 text-white text-sm"
-        aria-label="Report ID"
-      />
-      <button type="submit" className="accent-pill px-4 py-1 text-sm">
-        Check
-      </button>
-    </form>
-  );
-}
+// StatusQuickCheck removed

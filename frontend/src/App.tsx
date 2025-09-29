@@ -9,7 +9,6 @@ import { Toaster } from "react-hot-toast";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import ReportForm from "./pages/ReportForm";
-import ReportStatus from "./pages/ReportStatus";
 import AdminLogin from "./pages/AdminLogin";
 import AdminDashboard from "./pages/AdminDashboard";
 import AdminReports from "./pages/AdminReports";
@@ -31,8 +30,6 @@ const AppInner: React.FC = () => {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/report" element={<ReportForm />} />
-          <Route path="/status" element={<ReportStatus />} />
-          <Route path="/status/:reportId" element={<ReportStatus />} />
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
           <Route path="/admin/reports" element={<AdminReports />} />
